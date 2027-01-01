@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Workspace</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <!-- Login screen: only name + email added by the admin can enter -->
+  <div id="joinScreen" class="overlay">
+    <form id="joinForm" class="card join-card">
+      <div class="logo">✓</div>
+      <h1>Welcome to your workspace</h1>
+      <p class="muted">Enter the exact name and email your admin gave you. No account creation here.</p>
+      <label>Your name <input id="joinName" required placeholder="e.g. Alex Sharma" autocomplete="name"></label>
+      <label>Email <input id="joinEmail" type="email" required placeholder="you@team.com" autocomplete="email"></label>
+      <p id="joinError" class="error"></p>
+      <button class="btn primary full" type="submit">Enter workspace →</button>
+    </form>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="ws-name" id="wsName" title="Click to rename"></div>
+      <nav>
+        <button class="nav-item active" data-view="board">▦&nbsp; Board</button>
+        <button class="nav-item" data-view="team">◎&nbsp; Team <span id="memberCount" class="badge"></span></button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="user-row">
+          <span id="myAvatar" class="avatar"></span>
+          <span class="user-meta"><strong id="myName"></strong><small id="myEmail"></small></span>
+          <button id="leaveBtn" class="icon-btn" title="Use a different name/email">↩</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- Board view -->
+      <section id="boardView">
+        <header class="toolbar">
+          <div>
+            <h2>Board</h2>
+            <p class="muted" id="stats"></p>
+          </div>
+          <div class="toolbar-actions">
+            <input id="search" type="search" placeholder="Search tasks…">
+            <select id="filterAssignee"><option value="">Everyone</option></select>
+            <button id="newTaskBtn" class="btn primary">+ New task</button>
+          </div>
+        </header>
+        <nav class="section-tabs" role="tablist" aria-label="Work areas">
+          <button class="section-tab active" type="button" role="tab" aria-selected="true" data-section-tab="frontend">Frontend</button>
+          <button class="section-tab" type="button" role="tab" aria-selected="false" data-section-tab="backend">Backend</button>
+          <button class="section-tab" type="button" role="tab" aria-selected="false" data-section-tab="ai">AI Models</button>
+        </nav>
+        <div id="board" class="board"></div>
+      </section>
+
+      <!-- Team view -->
+      <section id="teamView" class="hidden">
+        <header class="toolbar">
+          <div><h2>Team</h2><p class="muted">Everyone added by the admin. Pick them when creating a task.</p></div>
+        </header>
+        <div id="memberList"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Create / edit task -->
+  <div id="taskModal" class="overlay hidden">
+    <form id="taskForm" class="card task-card">
+      <h3 id="taskModalTitle">New task</h3>
+      <input type="hidden" id="taskId">
+      <label>Title <input id="taskTitle" required placeholder="What needs to be done?"></label>
+      <label>Description <textarea id="taskDesc" rows="3" placeholder="Optional details…"></textarea></label>
+      <div class="row">
+        <label>Assign to
+          <select id="taskAssignee"><option value="">Unassigned</option></select>
+        </label>
+        <label>Priority
+          <select id="taskPriority"><option>Low</option><option selected>Medium</option><option>High</option></select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Deadline <input id="taskDue" type="date"></label>
+        <label>Status
+          <select id="taskStatus">
+            <option value="todo">To Do</option>
+            <option value="in-progress">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+        </label>
+      </div>
+      <label>Section
+        <select id="taskSection">
+          <option value="frontend">Frontend</option>
+          <option value="backend">Backend</option>
+          <option value="ai">AI Models</option>
+        </select>
+      </label>
+      <p id="taskError" class="error"></p>
+      <div class="modal-actions">
+        <button type="button" id="cancelTask" class="btn">Cancel</button>
+        <button type="submit" class="btn primary">Save task</button>
+      </div>
+    </form>
+  </div>
+
+  <p id="toast" class="toast hidden"></p>
+  <script src="/app.js"></script>
+</body>
+</html>
