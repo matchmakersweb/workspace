@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Team Workspace</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="admin-wrap">
+    <!-- Admin login -->
+    <div id="adminLoginBox" class="hidden">
+      <form id="adminLoginForm" class="card join-card" style="width:100%">
+        <div class="logo">✓</div>
+        <h1>Admin login</h1>
+        <p class="muted">Only the workspace admin can add or remove users.</p>
+        <label>Admin ID <input id="adminUser" required placeholder="admin" autocomplete="username"></label>
+        <label>Password <input id="adminPass" type="password" required placeholder="••••" autocomplete="current-password"></label>
+        <p id="adminError" class="error"></p>
+        <button class="btn primary full" type="submit">Log in →</button>
+        <p class="muted"><a href="/">← Back to workspace</a></p>
+      </form>
+    </div>
+
+    <!-- Admin panel -->
+    <div id="adminPanel" class="hidden">
+      <div class="toolbar">
+        <div><h2>Admin Panel</h2><p class="muted">Add or remove the people who can enter the workspace.</p></div>
+        <div class="toolbar-actions">
+          <a class="btn" href="/">Open workspace</a>
+          <button id="adminLogoutBtn" class="btn" type="button">Log out</button>
+        </div>
+      </div>
+      <form id="addMemberForm" class="inline-form card">
+        <input id="memberName" required placeholder="Full name (exact, for login)">
+        <input id="memberEmail" type="email" required placeholder="Gmail / email">
+        <select id="memberSection" aria-label="Field">
+          <option value="frontend">Frontend</option>
+          <option value="backend">Backend</option>
+          <option value="ai">AI Models</option>
+          <option value="">No field</option>
+        </select>
+        <button class="btn primary" type="submit">+ Add user</button>
+      </form>
+      <div id="adminMemberList"></div>
+    </div>
+  </div>
+  <p id="toast" class="toast hidden"></p>
+  <script src="/admin.js"></script>
+</body>
+</html>

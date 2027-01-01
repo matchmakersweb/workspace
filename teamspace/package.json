@@ -1,0 +1,15 @@
+{
+  "name": "team-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simple shared team workspace — board, tasks and team. No password/OTP login.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  }
+}
